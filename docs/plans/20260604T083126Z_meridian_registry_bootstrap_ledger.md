@@ -2,6 +2,8 @@
 
 Date: 2026-06-04
 
+> Historical bootstrap record. The original release hosted domain records only. The November 2026 update added optional holder-approved hosted prefixes. Current requests use the [contribution guide](../../CONTRIBUTING.md), and current assignments are recorded in the [domain registry](../../registry/domains).
+
 ## Summary
 
 Create a new public, GitHub-native Meridian domain-code registry at `/Users/jmajor/projects/lsmc/archived/meridian-registry`. The registry governs domain codes only, not prefix assignments below a domain. Current Meridian source wins over prompt examples when they conflict unless the user gives a later explicit registry correction.

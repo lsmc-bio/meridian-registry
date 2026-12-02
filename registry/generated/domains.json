@@ -59,7 +59,7 @@
         "public_label": "Inflection",
         "visibility": "public"
       },
-      "notes": "Reserved for Inflection in the current Meridian source. This supersedes the bootstrap prompt example that mapped Inflection to N.",
+      "notes": "F is reserved for Inflection. N is a separate domain assigned to Inflection.",
       "prefix_authority": "domain_holder",
       "prefix_registry": {
         "mode": "none_declared",
@@ -191,7 +191,7 @@
         "public_label": "Meridian Registry",
         "visibility": "public"
       },
-      "notes": "Reserved for testing, examples, development, and documentation fixtures.",
+      "notes": "Reserved for global testing across Meridian deployments, including test fixtures and documentation examples. Unavailable for production domain claims.",
       "prefix_authority": "registry_examples",
       "prefix_registry": {
         "mode": "none_declared",

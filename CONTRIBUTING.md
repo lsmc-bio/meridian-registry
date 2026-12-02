@@ -1,8 +1,6 @@
 # Request a domain or prefix
 
-**Open a pull request targeting `main`.** This covers new assignments, reserved
-domains/prefixes, activation, transfers, and retirement. Discussion issues do
-not grant or reserve names.
+Submit the request in **this public registry repository**, targeting `main`. This process covers public domains, hosted prefixes, reservations, activation, transfers and retirement. JSON files bundled with the EUID library are local fixtures. An issue may start a discussion. The authorized merge records the assignment.
 
 1. Start a working branch from current `main`.
 2. Add or edit the exact source record:

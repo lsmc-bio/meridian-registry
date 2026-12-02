@@ -18,5 +18,5 @@
     "mode": "registry_issue",
     "url": null
   },
-  "notes": "Reserved for Inflection in the current Meridian source. This supersedes the bootstrap prompt example that mapped Inflection to N."
+  "notes": "F is reserved for Inflection. N is a separate domain assigned to Inflection."
 }

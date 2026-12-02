@@ -6,6 +6,8 @@ There is no allocation service or runtime discovery protocol.
 
 ## Request a prefix
 
+Hosted requests require a domain whose record grants `prefix_authority` to the `domain_holder`. Domain `Z` is reserved for global testing and its prefix authority is `registry_examples`. The holder request helper applies only to holder-controlled domains. [Z reservation](../registry/domains/Z.json)
+
 Start a working branch from current `main`. Prepare one record manually or use
 the Python-standard-library helper, substituting the requested values:
 
@@ -51,11 +53,9 @@ existing database recovery controls. Prefixes do not encode object type or tenan
 
 ## Consume an accepted snapshot
 
-Build `registry/generated/prefix_ownership.json` from an explicitly selected
-accepted revision. Its `ownership` mapping uses Meridian's existing
-`(domain, prefix) -> issuer_app_code` contract. Only assigned prefix records
-under assigned/reserved domains are exported. Reserved, retired, and disputed
-prefix records remain in the source ledger but confer no issuance authority.
+Select an accepted registry commit on `main` and consume its committed `registry/generated/prefix_ownership.json`. Registry tag `0.1.1` provides domain availability only. The [November 14, 2026 commit](https://github.com/lsmc-bio/meridian-registry/blob/0ce9f1fe4e036ec124cdef70786bea89c2290c31/registry/generated/prefix_ownership.json) includes the hosted prefix export. Select a later accepted revision to include later grants.
+
+The `ownership` mapping groups grants by domain and prefix. Each entry contains an `issuer_app_code`. Only assigned prefix records under assigned or reserved domains are exported. Reserved, retired and disputed prefix records remain in the source history.
 
 Pass the export through the client's existing explicit prefix-registry input.
 Keep the existing domain-issuance authorization configuration: the public

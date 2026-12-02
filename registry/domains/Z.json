@@ -18,5 +18,5 @@
     "mode": "registry_issue",
     "url": null
   },
-  "notes": "Reserved for testing, examples, development, and documentation fixtures."
+  "notes": "Reserved for global testing across Meridian deployments, including test fixtures and documentation examples. Unavailable for production domain claims."
 }

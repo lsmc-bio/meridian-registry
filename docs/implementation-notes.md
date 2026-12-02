@@ -1,61 +1,23 @@
-# Implementation Notes
+# Registry data and client use
 
-The bootstrap account below is historical. Current requests follow
-[Contributing](../CONTRIBUTING.md) and the [prefix guide](prefix-registries.md),
-with approval and merge through PRs to `main`.
+## Public authority
 
-## Source Files Inspected
+An approved pull request merged into registry `main` records a domain assignment or a holder-approved hosted prefix grant. Public domain registration moved from the EUID package's bundled JSON to this repository. The archived S3 Issuing Authority Directory describes an earlier governance model. [Request guide](../CONTRIBUTING.md) · [Governance](../GOVERNANCE.md)
 
-The bootstrap used `/Users/jmajor/projects/lsmc/archived/meridian-euid` as the authoritative Meridian source. The inspected files were:
+| Record | Source | Consumer |
+| --- | --- | --- |
+| Public domain assignment | [Domain records](../registry/domains) | The [generated domain index](../registry/generated/domains.json) lists domain status, holder and prefix authority for availability checks. |
+| Hosted prefix grant | [Prefix records](../registry/prefixes) | The [generated ownership map](../registry/generated/prefix_ownership.json) contains assigned prefixes under assigned or reserved domains, keyed by domain and prefix. |
+| Issuer authorization | The deployment's domain-policy file and the domain holder's accepted prefix registry | The issuer applies its local policy to the continuing allocator. Private grants remain with the holder until an approved import. |
 
-- `SPEC.md`
-- `domain_code_registry.json`
-- `prefix_ownership_registry.json`
-- `reference-implementations/python/meridian_euid/euid.py`
-- `reference-implementations/python/meridian_euid/governance.py`
-- `reference-implementations/python/meridian_euid/mod32.py`
-- `docs/plans/20260521T214153Z_reserved_m_n_domain_ledger.md`
+The public domain index uses a list of records. The Python issuance helper's domain-policy input uses a mapping and may include `reserved_for` or a deployment-specific approval policy. The EUID package ships examples of the local policy and prefix mapping. Its `validate()` function checks the string without a registry.
 
-The older archive `/Users/jmajor/projects/lsmc/archived/blahhh/meridian-euid.tgz` was found but not used as source truth.
+## Selecting a snapshot
 
-## Domain-Code Rules
+- For the `meridian-euid==1.0.0` domain-availability helper, the published URL points to [registry 0.1.1](https://github.com/lsmc-bio/meridian-registry/blob/0.1.1/registry/generated/domains.json). Pass the local copy explicitly.
+- For hosted prefixes, choose an accepted `main` revision that contains the prefix export. The [November 14 revision](https://github.com/lsmc-bio/meridian-registry/blob/0ce9f1fe4e036ec124cdef70786bea89c2290c31/registry/generated/prefix_ownership.json) introduced an empty map. Grant history held elsewhere remains authoritative for those prefixes.
+- For a proposed assignment, edit the source record and regenerate the committed indexes. [Contribution instructions](../CONTRIBUTING.md)
 
-The current Meridian source defines domain codes as 1-4 characters from:
+## Bootstrap history
 
-```text
-0123456789ABCDEFGHJKMNPQRSTVWXYZ
-```
-
-Forbidden characters are `I`, `L`, `O`, and `U`. Lowercase, whitespace, non-ASCII input, tolerant decoding, trimming, and character substitution are rejected.
-
-## Source Registry Facts
-
-The source domain registry includes these reserved domains:
-
-- `A`: reserved; not assigned for issuance.
-- `F`: reserved for Inflection.
-- `M`: reserved for LSMC, already in production use, with triple approval required for LSMC non-production use.
-- `N`: reserved for LSMC in the archived source.
-- `W`, `X`, `Y`, `Z`: testing reserved domains.
-
-The source JSON spells `reserved_for` as `testig` for `W`, `X`, `Y`, and `Z`; this registry normalizes the public note to testing/examples language and records the source spelling here for provenance.
-
-## Prompt Conflicts
-
-The bootstrap prompt requested `M`, `N`, and `D` as assigned domains and mapped `N` to Inflection. The first bootstrap implementation followed the archived Meridian source for `N`; the user then corrected the registry requirement on 2026-06-04: `N` is for Inflection.
-
-- `M` remains reserved for LSMC, not changed to assigned.
-- `N` is assigned to Inflection by explicit user correction.
-- `F` is included as the current Inflection reservation.
-- `D` is added as a new assigned bootstrap record for Daylily Informatics because the current source did not register `D`; the source did include `D2` as a routing example domain.
-
-## Legacy Examples Not Imported As Claims
-
-The source registry also contains example or boundary domains `0`, `A1`, `AB9`, `D2`, `DV1`, and `MAX`. They were not imported as unavailable public claims in this new registry model.
-
-## Prefix Boundary
-
-The source states that prefix ownership is `(DOMAIN, PREFIX)` governance and
-resolver routing is governance behavior, not business truth. The original
-bootstrap hosted domains only. The registry now optionally hosts prefix records
-with domain-holder approval; the holder retains assignment authority.
+The June 2026 bootstrap recorded nine public domains. `M` is reserved for LSMC, `F` is reserved for Inflection, `N` is assigned to Inflection, and `D` is assigned to Daylily Informatics. The registry reserves `Z` for global testing. The old package fixtures include example domains and prefixes. Approved registry records establish public assignments. [Public domain records](../registry/domains)

@@ -1,7 +1,6 @@
 # Governance
 
-This repository records public domain assignments and may host prefix
-assignments approved by the relevant domain holder.
+The accepted source records on this repository's `main` branch govern public domain assignments and any prefix grants their holders have chosen to host here. The JSON bundled with `meridian-euid` serves local helper calls. A request to register or transfer a public assignment belongs in this repository. [Request guide](CONTRIBUTING.md)
 
 ## Domain States
 
@@ -12,6 +11,8 @@ assignments approved by the relevant domain holder.
 
 Retired domains and prefixes remain permanently recorded and are never
 reassigned to unrelated issuers. Transfers preserve allocation history.
+
+The registry reserves **`M` for LSMC**. LSMC's domain policy requires the matching owner and deployment environment. Non-production use of `M` requires exactly three distinct approval tokens. The registry reserves **`Z` for global testing** across Meridian deployments. It is unavailable for production domain claims. [LSMC reservation](registry/domains/M.json) · [Global testing reservation](registry/domains/Z.json)
 
 ## Claim Review
 

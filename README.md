@@ -1,19 +1,12 @@
 # meridian-registry
 
-Public Meridian domain registry and optional domain-holder prefix registry.
+This repository is the public authority for Meridian domain assignments. Public registration moved here from the JSON files bundled inside `meridian-euid`. Each domain holder controls its prefixes and may choose to record its grants here. The registry reserves **`M` for LSMC** and **`Z` for global testing**. [LSMC reservation](registry/domains/M.json) · [Global testing reservation](registry/domains/Z.json)
 
-Meridian EUIDs have the form `DOMAIN-PREFIX-BODYCHECKSUM`. This repository records
-domain assignments and can host a holder's prefix assignments. The domain holder
-still decides who may use its prefixes.
+Meridian 1.0.0 issues `DOMAIN-PREFIX-BODY-CHECKSUM`. Readers also accept existing `DOMAIN-PREFIX-BODYCHECKSUM` identifiers with their original checksum. Preserve the complete stored string when printing or looking it up. [Published format and Python API](https://pypi.org/project/meridian-euid/1.0.0/)
 
-**Request a domain or prefix by opening a pull request targeting `main`.**
-This includes reserved domains and prefixes. A grant takes effect only when
-the responsible authority approves it and the PR merges. An issue, local file,
-branch, release tag, or open PR is not an assignment.
+**Request a domain or hosted prefix by opening a pull request targeting `main`.** The responsible authority approves the request, and the merge records the grant. Requests affecting an existing reservation require its current authority's approval. [Contributing](CONTRIBUTING.md) · [Prefix guide](docs/prefix-registries.md)
 
-This is JSON in Git plus small Python tools: no server, database, bot, or
-network call for each identifier. See [Contributing](CONTRIBUTING.md) and the
-[prefix guide](docs/prefix-registries.md).
+Clients use an accepted Git revision when provisioning an allocator. Issuance and validation run locally.
 
 ```mermaid
 flowchart LR
@@ -34,13 +27,16 @@ Domain codes follow the Meridian source specification:
 - Forbidden characters: `I`, `L`, `O`, `U`
 - Lowercase, whitespace, non-ASCII input, trimming, and character substitution are rejected
 
-## Files
+## Source records and downloadable indexes
 
-Source records live in `registry/domains/<DOMAIN>.json`.
+| Use | Source on `main` | Committed output |
+| --- | --- | --- |
+| Look up a public domain or its holder | [One JSON record per domain](registry/domains) | [Domain availability index](registry/generated/domains.json) |
+| Look up a holder-approved hosted prefix | [One JSON record per domain and prefix](registry/prefixes) | [Assigned prefix ownership](registry/generated/prefix_ownership.json) |
 
-Prefix source records live in `registry/prefixes/<DOMAIN>/<PREFIX>.json`.
-Generated outputs are `registry/generated/domains.json` and
-`registry/generated/prefix_ownership.json`. Build both from source records:
+The EUID 1.0.0 package exposes the URL of the [domain index at registry tag 0.1.1](https://github.com/lsmc-bio/meridian-registry/blob/0.1.1/registry/generated/domains.json). Its availability helper reads an explicit local copy. Hosted prefix records, the request helper and the prefix export first reached `main` on November 14, 2026. The [accepted prefix snapshot](https://github.com/lsmc-bio/meridian-registry/blob/0ce9f1fe4e036ec124cdef70786bea89c2290c31/registry/generated/prefix_ownership.json) started empty. Existing private grants require a holder-approved import before they appear here.
+
+Contributors regenerate both indexes from the source records using Python 3.11 or newer.
 
 ```bash
 python tools/build_index.py --stable
@@ -56,13 +52,9 @@ python tools/check_domain.py Q
 python tools/check_domain.py D
 ```
 
-Exit codes:
+For a valid generated index, `0` means available and `1` means the code is already recorded. Invalid input or an unreadable index returns `2`.
 
-- `0`: valid and available
-- `1`: valid but unavailable
-- `2`: invalid input or registry error
-
-## Current Bootstrap Records
+## Registered domains
 
 | Domain | Status | Holder or purpose |
 |---|---|---|
@@ -74,9 +66,7 @@ Exit codes:
 | `W` | reserved | Testing/examples |
 | `X` | reserved | Testing/examples |
 | `Y` | reserved | Testing/examples |
-| `Z` | reserved | Testing/examples/development/documentation fixtures |
-
-The inspected Meridian source reserves `F` for Inflection and listed `N` for LSMC. The registry record for `N` follows the explicit 2026-06-04 user correction that `N` is for Inflection.
+| `Z` | reserved | Global testing across Meridian deployments, including test fixtures and documentation examples |
 
 ## Claim A Public Domain
 
@@ -91,27 +81,16 @@ First valid approved claim wins, subject to maintainer review for abuse, confusi
 
 A private claim may publish only an assigned status and pseudonymous holder reference. Do not commit private identity mappings, raw emails, phone numbers, or postal addresses to this repository.
 
-See `docs/private-claims.md`.
+See the [private-claims guide](docs/private-claims.md).
 
 ## Prefix Registries
 
-Prefix registries are optional and controlled by the domain holder. A holder
-may use this repository's four-field prefix records or explicitly declare its
-own public/private registry. Hosted assignments require holder approval in a
-PR to `main`; hosting files does not transfer the holder's authority.
+A holder may use the four-field records hosted here or maintain a separate public or private registry. Only assigned hosted prefixes appear in the generated ownership map. Missing entries can have existing grants elsewhere. See [prefix assignments](docs/prefix-registries.md) for the holder's adoption and request process.
 
-The prefix directory starts without imported client claims. Existing private
-assignments are not changed or automatically copied here. An absent record
-does not establish absence of a prior grant outside this registry.
+## Validate a contribution locally
 
-See `docs/prefix-registries.md`.
-
-## Validate Locally
+With development dependencies installed and both indexes regenerated, run the repository validator. The [validation workflow](.github/workflows/validate.yml) defines the repository's CI steps.
 
 ```bash
-python -m pip install -r requirements-dev.txt
-python tools/build_index.py --stable
 python tools/validate_registry.py
-python -m pytest
-git diff --exit-code
 ```
