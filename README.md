@@ -34,7 +34,9 @@ Domain codes follow the Meridian source specification:
 | Look up a public domain or its holder | [One JSON record per domain](registry/domains) | [Domain availability index](registry/generated/domains.json) |
 | Look up a holder-approved hosted prefix | [One JSON record per domain and prefix](registry/prefixes) | [Assigned prefix ownership](registry/generated/prefix_ownership.json) |
 
-The EUID 1.0.0 package exposes the URL of the [domain index at registry tag 0.1.1](https://github.com/lsmc-bio/meridian-registry/blob/0.1.1/registry/generated/domains.json). Its availability helper reads an explicit local copy. Hosted prefix records, the request helper and the prefix export first reached `main` on November 14, 2026. The [accepted prefix snapshot](https://github.com/lsmc-bio/meridian-registry/blob/0ce9f1fe4e036ec124cdef70786bea89c2290c31/registry/generated/prefix_ownership.json) started empty. Existing private grants require a holder-approved import before they appear here.
+Registry **0.2.0** packages both exports. It lists nine domains and zero hosted prefix grants. Holders can import existing private grants through the documented approval process. [Tagged domain index](https://raw.githubusercontent.com/lsmc-bio/meridian-registry/0.2.0/registry/generated/domains.json) · [Tagged prefix ownership](https://raw.githubusercontent.com/lsmc-bio/meridian-registry/0.2.0/registry/generated/prefix_ownership.json)
+
+The EUID Python helper reads an explicitly supplied local domain index. The URL constant supplied with EUID 1.0.0 and 1.0.1 identifies the earlier [registry 0.1.1 domain index](https://raw.githubusercontent.com/lsmc-bio/meridian-registry/0.1.1/registry/generated/domains.json).
 
 Contributors regenerate both indexes from the source records using Python 3.11 or newer.
 

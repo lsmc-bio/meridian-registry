@@ -53,7 +53,7 @@ existing database recovery controls. Prefixes do not encode object type or tenan
 
 ## Consume an accepted snapshot
 
-Select an accepted registry commit on `main` and consume its committed `registry/generated/prefix_ownership.json`. Registry tag `0.1.1` provides domain availability only. The [November 14, 2026 commit](https://github.com/lsmc-bio/meridian-registry/blob/0ce9f1fe4e036ec124cdef70786bea89c2290c31/registry/generated/prefix_ownership.json) includes the hosted prefix export. Select a later accepted revision to include later grants.
+Choose the revision whose accepted grants the deployment will use. Registry 0.2.0 is the first numeric tag containing the hosted prefix export. Its ownership map is empty. For subsequent grants, select the revision that includes the holder-approved merge to `main`. [0.2.0 prefix export](https://raw.githubusercontent.com/lsmc-bio/meridian-registry/0.2.0/registry/generated/prefix_ownership.json)
 
 The `ownership` mapping groups grants by domain and prefix. Each entry contains an `issuer_app_code`. Only assigned prefix records under assigned or reserved domains are exported. Reserved, retired and disputed prefix records remain in the source history.
 

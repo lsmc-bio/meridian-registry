@@ -14,8 +14,8 @@ The public domain index uses a list of records. The Python issuance helper's dom
 
 ## Selecting a snapshot
 
-- For the `meridian-euid==1.0.0` domain-availability helper, the published URL points to [registry 0.1.1](https://github.com/lsmc-bio/meridian-registry/blob/0.1.1/registry/generated/domains.json). Pass the local copy explicitly.
-- For hosted prefixes, choose an accepted `main` revision that contains the prefix export. The [November 14 revision](https://github.com/lsmc-bio/meridian-registry/blob/0ce9f1fe4e036ec124cdef70786bea89c2290c31/registry/generated/prefix_ownership.json) introduced an empty map. Grant history held elsewhere remains authoritative for those prefixes.
+- For domain availability, pass a local copy of the selected domain index. EUID 1.0.0 and 1.0.1 expose a URL pinned to the [registry 0.1.1 domain index](https://github.com/lsmc-bio/meridian-registry/blob/0.1.1/registry/generated/domains.json). Registry 0.2.0 also provides the [domain index](https://github.com/lsmc-bio/meridian-registry/blob/0.2.0/registry/generated/domains.json).
+- For hosted prefixes, registry 0.2.0 is the first numeric tag containing the [prefix ownership export](https://github.com/lsmc-bio/meridian-registry/blob/0.2.0/registry/generated/prefix_ownership.json). It contains zero grants. Private grant history stays with the holder until an approved import.
 - For a proposed assignment, edit the source record and regenerate the committed indexes. [Contribution instructions](../CONTRIBUTING.md)
 
 ## Bootstrap history
