@@ -1,4 +1,109 @@
 {
-  "ownership": {},
+  "ownership": {
+    "M": {
+      "AE": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "AG": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "AR": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "AT": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "AX": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "BC": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "BE": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "BG": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "BP": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "BR": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "BT": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "BW": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "BX": {
+        "issuer_app_code": "bloom-vlfg-7"
+      },
+      "DE": {
+        "issuer_app_code": "dewey"
+      },
+      "DF": {
+        "issuer_app_code": "dewey"
+      },
+      "DFS": {
+        "issuer_app_code": "dewey"
+      },
+      "DG": {
+        "issuer_app_code": "dewey"
+      },
+      "DP": {
+        "issuer_app_code": "dewey"
+      },
+      "DS": {
+        "issuer_app_code": "dewey"
+      },
+      "DX": {
+        "issuer_app_code": "dewey"
+      },
+      "KE": {
+        "issuer_app_code": "kahlo"
+      },
+      "KG": {
+        "issuer_app_code": "kahlo"
+      },
+      "KX": {
+        "issuer_app_code": "kahlo"
+      },
+      "QE": {
+        "issuer_app_code": "qeo2"
+      },
+      "QG": {
+        "issuer_app_code": "qeo2"
+      },
+      "QX": {
+        "issuer_app_code": "qeo2"
+      },
+      "RA": {
+        "issuer_app_code": "ursa"
+      },
+      "RC": {
+        "issuer_app_code": "ursa"
+      },
+      "RE": {
+        "issuer_app_code": "ursa"
+      },
+      "RG": {
+        "issuer_app_code": "ursa"
+      },
+      "RX": {
+        "issuer_app_code": "ursa"
+      },
+      "ZE": {
+        "issuer_app_code": "zebra-day"
+      },
+      "ZG": {
+        "issuer_app_code": "zebra-day"
+      },
+      "ZX": {
+        "issuer_app_code": "zebra-day"
+      }
+    }
+  },
   "version": "1"
 }
