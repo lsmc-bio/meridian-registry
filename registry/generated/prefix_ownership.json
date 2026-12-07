@@ -61,6 +61,15 @@
       "DX": {
         "issuer_app_code": "dewey"
       },
+      "EE": {
+        "issuer_app_code": "eckman-flow"
+      },
+      "EG": {
+        "issuer_app_code": "eckman-flow"
+      },
+      "EX": {
+        "issuer_app_code": "eckman-flow"
+      },
       "KE": {
         "issuer_app_code": "kahlo"
       },
