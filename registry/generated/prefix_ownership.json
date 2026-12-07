@@ -61,6 +61,15 @@
       "DX": {
         "issuer_app_code": "dewey"
       },
+      "EE": {
+        "issuer_app_code": "eckman-flow"
+      },
+      "EG": {
+        "issuer_app_code": "eckman-flow"
+      },
+      "EX": {
+        "issuer_app_code": "eckman-flow"
+      },
       "KE": {
         "issuer_app_code": "kahlo"
       },
@@ -89,6 +98,9 @@
         "issuer_app_code": "ursa"
       },
       "RG": {
+        "issuer_app_code": "ursa"
+      },
+      "RN": {
         "issuer_app_code": "ursa"
       },
       "RX": {
