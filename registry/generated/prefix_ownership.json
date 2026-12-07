@@ -1,13 +1,28 @@
 {
   "ownership": {
     "M": {
+      "AA": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "AC": {
+        "issuer_app_code": "lsmc-atlas"
+      },
       "AE": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "AF": {
         "issuer_app_code": "lsmc-atlas"
       },
       "AG": {
         "issuer_app_code": "lsmc-atlas"
       },
+      "AP": {
+        "issuer_app_code": "lsmc-atlas"
+      },
       "AR": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "ASK": {
         "issuer_app_code": "lsmc-atlas"
       },
       "AT": {
