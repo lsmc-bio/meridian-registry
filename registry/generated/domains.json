@@ -84,8 +84,8 @@
       "notes": "Reserved for LSMC in the current Meridian source. M is already in production use; LSMC non-production use requires exactly three explicit approval tokens before issuance or prefix-claim validation proceeds.",
       "prefix_authority": "domain_holder",
       "prefix_registry": {
-        "mode": "none_declared",
-        "url": null
+        "mode": "public",
+        "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/M"
       },
       "status": "reserved"
     },
