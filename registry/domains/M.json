@@ -11,8 +11,8 @@
   },
   "prefix_authority": "domain_holder",
   "prefix_registry": {
-    "mode": "none_declared",
-    "url": null
+    "mode": "public",
+    "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/M"
   },
   "contact": {
     "mode": "registry_issue",
