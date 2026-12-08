@@ -16,7 +16,13 @@
       "AG": {
         "issuer_app_code": "lsmc-atlas"
       },
+      "AKT": {
+        "issuer_app_code": "lsmc-atlas"
+      },
       "AP": {
+        "issuer_app_code": "lsmc-atlas"
+      },
+      "APK": {
         "issuer_app_code": "lsmc-atlas"
       },
       "AR": {
