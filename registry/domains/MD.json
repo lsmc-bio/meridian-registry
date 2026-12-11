@@ -1,6 +1,6 @@
 {
   "$schema": "../../schemas/domain.schema.json",
-  "domain": "MZ",
+  "domain": "MD",
   "status": "reserved",
   "assigned_at": "2026-12-11",
   "assignment_type": "registry_reserved",
@@ -11,12 +11,12 @@
   },
   "prefix_authority": "domain_holder",
   "prefix_registry": {
-    "mode": "private",
+    "mode": "none_declared",
     "url": null
   },
   "contact": {
     "mode": "registry_issue",
     "url": null
   },
-  "notes": "Reserved for LSMC the test environment."
+  "notes": "Reserved for LSMC general development."
 }

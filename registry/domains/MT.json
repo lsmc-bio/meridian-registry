@@ -11,12 +11,12 @@
   },
   "prefix_authority": "domain_holder",
   "prefix_registry": {
-    "mode": "none_declared",
+    "mode": "private",
     "url": null
   },
   "contact": {
     "mode": "registry_issue",
     "url": null
   },
-  "notes": "Reserved for LSMC general development testing."
+  "notes": "Reserved for LSMC testing."
 }

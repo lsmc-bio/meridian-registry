@@ -71,9 +71,10 @@ Exit codes:
 | `F` | reserved | Inflection |
 | `M` | reserved | LSMC HQ production |
 | `MA` | reserved | LSMC user acceptance testing |
+| `MD` | reserved | LSMC general development |
 | `MP` | reserved | LSMC production backup |
-| `MT` | reserved | LSMC general development testing |
-| `MZ` | reserved | LSMC test environment |
+| `MS` | reserved | LSMC staging |
+| `MT` | reserved | LSMC test environment |
 | `N` | assigned | Inflection |
 | `W` | reserved | Testing/examples |
 | `X` | reserved | Testing/examples |

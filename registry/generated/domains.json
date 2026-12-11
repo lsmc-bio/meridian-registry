@@ -1,5 +1,5 @@
 {
-  "domain_count": 13,
+  "domain_count": 14,
   "domains": [
     {
       "$schema": "../../schemas/domain.schema.json",
@@ -119,6 +119,28 @@
         "mode": "registry_issue",
         "url": null
       },
+      "domain": "MD",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC general development.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "none_declared",
+        "url": null
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-11",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
       "domain": "MP",
       "holder": {
         "holder_ref": "org_lsmc",
@@ -141,13 +163,13 @@
         "mode": "registry_issue",
         "url": null
       },
-      "domain": "MT",
+      "domain": "MS",
       "holder": {
         "holder_ref": "org_lsmc",
         "public_label": "LSMC",
         "visibility": "public"
       },
-      "notes": "Reserved for LSMC general development testing.",
+      "notes": "Reserved for LSMC staging.",
       "prefix_authority": "domain_holder",
       "prefix_registry": {
         "mode": "none_declared",
@@ -163,13 +185,13 @@
         "mode": "registry_issue",
         "url": null
       },
-      "domain": "MZ",
+      "domain": "MT",
       "holder": {
         "holder_ref": "org_lsmc",
         "public_label": "LSMC",
         "visibility": "public"
       },
-      "notes": "Reserved for LSMC the test environment.",
+      "notes": "Reserved for LSMC testing.",
       "prefix_authority": "domain_holder",
       "prefix_registry": {
         "mode": "private",
