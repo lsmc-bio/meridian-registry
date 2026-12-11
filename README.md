@@ -69,7 +69,11 @@ Exit codes:
 | `A` | reserved | Registry-reserved; not assigned for issuance in the Meridian source |
 | `D` | assigned | Daylily Informatics |
 | `F` | reserved | Inflection |
-| `M` | reserved | LSMC |
+| `M` | reserved | LSMC HQ production |
+| `MA` | reserved | LSMC user acceptance testing |
+| `MP` | reserved | LSMC production backup |
+| `MT` | reserved | LSMC general development testing |
+| `MZ` | reserved | LSMC test environment |
 | `N` | assigned | Inflection |
 | `W` | reserved | Testing/examples |
 | `X` | reserved | Testing/examples |
