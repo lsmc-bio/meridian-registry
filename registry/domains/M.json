@@ -18,5 +18,5 @@
     "mode": "registry_issue",
     "url": null
   },
-  "notes": "Reserved for LSMC in the current Meridian source. M is already in production use; LSMC non-production use requires exactly three explicit approval tokens before issuance or prefix-claim validation proceeds."
+  "notes": "Reserved for LSMC HQ production. Existing production allocations continue. LSMC non-production use of M requires exactly three explicit approval tokens before issuance or prefix-claim validation proceeds."
 }
