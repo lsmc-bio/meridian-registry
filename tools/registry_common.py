@@ -8,6 +8,8 @@ from typing import Any
 
 ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 FORBIDDEN = frozenset("ILOU")
+# Exact registry holds outside the current issuance alphabet.
+RESERVATION_ONLY_DOMAINS = frozenset({"L", "LS", "LSM", "LSMC"})
 REGISTRY_VERSION = "0.1.1"
 STABLE_GENERATED_AT = "1970-01-01T00:00:00Z"
 
@@ -52,7 +54,16 @@ def domain_paths(root: Path = ROOT) -> list[Path]:
     return sorted(domain_dir.glob("*.json"), key=lambda path: path.name)
 
 
-def validate_domain_code(code: Any) -> str | None:
+def validate_domain_code(code: Any, *, status: str | None = None) -> str | None:
+    """Availability lookups omit status. Registry records supply their own status."""
+    if isinstance(code, str) and code in RESERVATION_ONLY_DOMAINS:
+        if status is None or status == "reserved":
+            return None
+        return f"{code} is available for reservation only"
+    return validate_issuance_code(code)
+
+
+def validate_issuance_code(code: Any) -> str | None:
     if not isinstance(code, str):
         return "domain must be a string"
     if code != code.strip():
@@ -141,7 +152,7 @@ def load_records(root: Path = ROOT) -> list[dict[str, Any]]:
         if not isinstance(data, dict):
             raise ValueError(f"{path}: domain record must be a JSON object")
         domain = data.get("domain")
-        error = validate_domain_code(domain)
+        error = validate_domain_code(domain, status=data["status"])
         if error:
             raise ValueError(f"{path}: {error}")
         if path.stem != domain:
@@ -155,10 +166,12 @@ def validate_prefix_record(record: Any, domains: dict[str, dict[str, Any]]) -> N
     fields = {"domain", "prefix", "issuer_app_code", "status"}
     if not isinstance(record, dict) or set(record) != fields:
         raise ValueError("prefix record requires exactly: " + ", ".join(sorted(fields)))
-    for field in ("domain", "prefix"):
-        error = validate_domain_code(record[field])
-        if error:
-            raise ValueError(f"{field}: {error}")
+    error = validate_domain_code(record["domain"], status=record["status"])
+    if error:
+        raise ValueError(f"domain: {error}")
+    error = validate_issuance_code(record["prefix"])
+    if error:
+        raise ValueError(f"prefix: {error}")
     domain = domains.get(record["domain"])
     if domain is None or domain.get("prefix_authority") != "domain_holder":
         raise ValueError("prefix requires a registered domain with domain-holder authority")

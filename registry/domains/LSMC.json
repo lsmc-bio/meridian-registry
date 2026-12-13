@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/domain.schema.json",
+  "domain": "LSMC",
+  "status": "reserved",
+  "assigned_at": "2026-12-13",
+  "assignment_type": "registry_reserved",
+  "holder": {
+    "visibility": "public",
+    "public_label": "LSMC",
+    "holder_ref": "org_lsmc"
+  },
+  "prefix_authority": "domain_holder",
+  "prefix_registry": {
+    "mode": "public",
+    "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/LSMC"
+  },
+  "contact": {
+    "mode": "registry_issue",
+    "url": null
+  },
+  "notes": "Reserved for LSMC. Domain and prefix reservations confer no issuance authority."
+}

@@ -16,14 +16,27 @@
     "contact",
     "notes"
   ],
+  "if": {
+    "properties": {
+      "domain": { "enum": ["L", "LS", "LSM", "LSMC"] }
+    }
+  },
+  "then": {
+    "properties": {
+      "status": { "const": "reserved" },
+      "assignment_type": { "const": "registry_reserved" }
+    }
+  },
+  "else": {
+    "properties": {
+      "domain": { "pattern": "^[0-9A-HJ-KMNP-TV-Z]{1,4}$" }
+    }
+  },
   "properties": {
     "$schema": {
       "const": "../../schemas/domain.schema.json"
     },
-    "domain": {
-      "type": "string",
-      "pattern": "^[0-9A-HJ-KMNP-TV-Z]{1,4}$"
-    },
+    "domain": { "type": "string" },
     "status": {
       "type": "string",
       "enum": [
