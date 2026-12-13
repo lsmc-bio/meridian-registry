@@ -27,12 +27,18 @@ Registry data is governance metadata. Software must not infer object type, workf
 
 ## Domain Codes
 
-Domain codes follow the Meridian source specification:
+The Meridian issuance alphabet applies to ordinary domain codes and all prefixes.
 
 - Length: 1-4 characters
 - Alphabet: `0123456789ABCDEFGHJKMNPQRSTVWXYZ`
 - Forbidden characters: `I`, `L`, `O`, `U`
 - Lowercase, whitespace, non-ASCII input, trimming, and character substitution are rejected
+
+The registry also accepts four exact domain names for reservation only.
+LSMC holds `L`, `LS`, `LSM` and `LSMC`. Each holds the same 45 prefix
+codes and owners recorded under `M`. All 180 new prefix records have status
+`reserved` and stay out of the assigned-prefix export. These holds do not
+change the issuance alphabet or reserve any other name beginning with `L`.
 
 ## Files
 
@@ -69,6 +75,10 @@ Exit codes:
 | `A` | reserved | Registry-reserved; not assigned for issuance in the Meridian source |
 | `D` | assigned | Daylily Informatics |
 | `F` | reserved | Inflection |
+| `L` | reserved | LSMC |
+| `LS` | reserved | LSMC |
+| `LSM` | reserved | LSMC |
+| `LSMC` | reserved | LSMC |
 | `M` | reserved | LSMC HQ production |
 | `MA` | reserved | LSMC user acceptance testing |
 | `MD` | reserved | LSMC general development |

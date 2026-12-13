@@ -49,14 +49,17 @@ def test_initial_records_present() -> None:
         path.stem
         for path in (ROOT / "registry" / "domains").glob("*.json")
     }
-    assert {"Z", "M", "N", "D", "F", "A", "W", "X", "Y"} == domains
+    assert {
+        "A", "D", "F", "L", "LS", "LSM", "LSMC",
+        "M", "MA", "MD", "MP", "MS", "MT", "N", "W", "X", "Y", "Z",
+    } == domains
 
 
 def test_generated_index_is_sorted() -> None:
     data = json.loads((ROOT / "registry" / "generated" / "domains.json").read_text())
     domains = [record["domain"] for record in data["domains"]]
     assert domains == sorted(domains)
-    assert data["domain_count"] == len(domains) == 9
+    assert data["domain_count"] == len(domains) == 18
     assert data["generated_at"] == "1970-01-01T00:00:00Z"
 
 

@@ -1,5 +1,5 @@
 {
-  "domain_count": 14,
+  "domain_count": 18,
   "domains": [
     {
       "$schema": "../../schemas/domain.schema.json",
@@ -64,6 +64,94 @@
       "prefix_registry": {
         "mode": "none_declared",
         "url": null
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-13",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "L",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC. Domain and prefix reservations confer no issuance authority.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "public",
+        "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/L"
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-13",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "LS",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC. Domain and prefix reservations confer no issuance authority.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "public",
+        "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/LS"
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-13",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "LSM",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC. Domain and prefix reservations confer no issuance authority.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "public",
+        "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/LSM"
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-13",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "LSMC",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC. Domain and prefix reservations confer no issuance authority.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "public",
+        "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/LSMC"
       },
       "status": "reserved"
     },
