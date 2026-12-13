@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/lsmc-bio/meridian-registry/schemas/domain.schema.json",
-  "title": "Meridian Domain Registry Record",
+  "title": "Meridian 2.0.0 SITE registry record",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -27,16 +27,15 @@
       "assignment_type": { "const": "registry_reserved" }
     }
   },
-  "else": {
-    "properties": {
-      "domain": { "pattern": "^[0-9A-HJ-KMNP-TV-Z]{1,4}$" }
-    }
-  },
   "properties": {
     "$schema": {
       "const": "../../schemas/domain.schema.json"
     },
-    "domain": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "description": "SITE uses one through four uppercase Base23 letters. Holds are governed separately.",
+      "pattern": "^[ABCDEFGHJKLMNPQRSTVWXYZ]{1,4}$"
+    },
     "status": {
       "type": "string",
       "enum": [

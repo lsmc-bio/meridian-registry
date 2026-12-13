@@ -5,6 +5,10 @@ assignments approved by the relevant domain holder.
 
 ## Domain States
 
+SITE and APP follow the [Base23 spelling rules](README.md#site-and-app-spelling).
+Use the complete key with external context for lookup. Only allocation
+governance uses the registered pair. A valid spelling grants no authority.
+
 - `reserved`: unavailable for general claims.
 - `assigned`: controlled by the listed public or private holder.
 - `retired`: no longer issued, but lookup-valid forever.
@@ -32,7 +36,10 @@ Registry records are not legal identity proof, security proof, clinical certific
 
 Public holder records may show a public label and stable holder reference.
 
-Private holder records must use `holder.visibility: "private"`, a `holder_<CROCKFORD>` pseudonymous holder reference, and `public_label: null`. Private holder identity mappings must not be committed to this repository.
+Private holder records use `holder.visibility: "private"`, a
+`holder_<CROCKFORD>` pseudonymous holder reference, and `public_label: null`.
+The holder reference retains its distinct alphabet and never appears in
+the EUID. Private identity mappings stay outside the repository.
 
 No registry JSON record may contain raw emails, phone numbers, or postal addresses.
 

@@ -10,8 +10,8 @@ from registry_common import ROOT, canonical_json, load_records, validate_prefix_
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("domain")
-    parser.add_argument("prefix")
+    parser.add_argument("domain", help="registered SITE, 1-4 uppercase Base23 letters")
+    parser.add_argument("prefix", help="requested APP, 1-4 uppercase Base23 letters")
     parser.add_argument("--issuer-app-code", required=True)
     parser.add_argument("--status", choices=("reserved", "assigned"), required=True)
     parser.add_argument("--root", type=Path, default=ROOT)

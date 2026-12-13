@@ -18,15 +18,17 @@ The bootstrap used `/Users/jmajor/projects/lsmc/archived/meridian-euid` as the a
 
 The older archive `/Users/jmajor/projects/lsmc/archived/blahhh/meridian-euid.tgz` was found but not used as source truth.
 
-## Domain-Code Rules
+## Historical domain rules
 
-The current Meridian source defines domain codes as 1-4 characters from:
+For the current SITE and APP alphabet see the [Base23 rules](../README.md#site-and-app-spelling).
+At bootstrap the archived source accepted one through four characters from
 
 ```text
 0123456789ABCDEFGHJKMNPQRSTVWXYZ
 ```
 
-Forbidden characters are `I`, `L`, `O`, and `U`. Lowercase, whitespace, non-ASCII input, tolerant decoding, trimming, and character substitution are rejected.
+That earlier alphabet excluded I, L, O and U. Meridian 2.0.0 restored L
+and removed every digit. Private holder references retain their own syntax.
 
 ## Source Registry Facts
 
@@ -55,7 +57,7 @@ The source registry also contains example or boundary domains `0`, `A1`, `AB9`, 
 
 ## Prefix Boundary
 
-The source states that prefix ownership is `(DOMAIN, PREFIX)` governance and
-resolver routing is governance behavior, not business truth. The original
+Earlier guidance allowed prefix-based routing. Meridian 2.0.0 requires
+external lookup context and treats the whole key as opaque. The original
 bootstrap hosted domains only. The registry now optionally hosts prefix records
 with domain-holder approval; the holder retains assignment authority.

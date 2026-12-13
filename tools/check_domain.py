@@ -53,7 +53,7 @@ def describe_record(domain: str, record: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check Meridian domain availability.")
-    parser.add_argument("domain", help="domain code to check")
+    parser.add_argument("domain", help="SITE code, 1-4 uppercase Meridian Base23 letters")
     parser.add_argument(
         "--root",
         type=Path,

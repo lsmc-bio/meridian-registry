@@ -6,10 +6,11 @@ import re
 from pathlib import Path
 from typing import Any
 
-ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-FORBIDDEN = frozenset("ILOU")
-# Exact registry holds outside the current issuance alphabet.
+ALPHABET = "ABCDEFGHJKLMNPQRSTVWXYZ"
+# Holder policy from PR 8. All four names are ordinary Base23 strings.
+# A future assignment needs an explicit change to the corresponding hold.
 RESERVATION_ONLY_DOMAINS = frozenset({"L", "LS", "LSM", "LSMC"})
+# The public index schema version is independent of the registry Git tag.
 REGISTRY_VERSION = "0.1.1"
 STABLE_GENERATED_AT = "1970-01-01T00:00:00Z"
 
@@ -56,37 +57,29 @@ def domain_paths(root: Path = ROOT) -> list[Path]:
 
 def validate_domain_code(code: Any, *, status: str | None = None) -> str | None:
     """Availability lookups omit status. Registry records supply their own status."""
-    if isinstance(code, str) and code in RESERVATION_ONLY_DOMAINS:
-        if status is None or status == "reserved":
-            return None
+    error = validate_issuance_code(code)
+    if error:
+        return error
+    if status not in (None, "reserved") and code in RESERVATION_ONLY_DOMAINS:
         return f"{code} is available for reservation only"
-    return validate_issuance_code(code)
+    return None
 
 
 def validate_issuance_code(code: Any) -> str | None:
+    """Validate the shared Meridian 2.0.0 SITE and APP spelling, without normalization."""
     if not isinstance(code, str):
-        return "domain must be a string"
-    if code != code.strip():
-        return "domain must not have leading or trailing whitespace"
-    if not code:
-        return "domain must be 1-4 characters"
+        return "code must be a string"
+    if not 1 <= len(code) <= 4:
+        return "code must be 1-4 letters"
     if not code.isascii():
-        return "domain must be ASCII"
+        return "code must be ASCII"
     if _LOWERCASE_RE.search(code):
-        return "domain must be uppercase; lowercase is not permitted"
-    if not (1 <= len(code) <= 4):
-        return "domain must be 1-4 characters"
-    invalid = sorted({ch for ch in code if ch not in ALPHABET})
+        return "lowercase is not permitted in a Meridian code"
+    invalid = sorted(set(code).difference(ALPHABET))
     if invalid:
-        forbidden = sorted(set(invalid) & FORBIDDEN)
-        if forbidden:
-            return (
-                "domain contains forbidden Meridian character(s) "
-                f"{', '.join(forbidden)}; forbidden characters are I, L, O, U"
-            )
         return (
-            "domain must use Meridian Crockford Base32 alphabet "
-            f"{ALPHABET}; invalid character(s): {', '.join(invalid)}"
+            f"forbidden Meridian character(s) {invalid!r}. "
+            f"Use only the Base23 letters {ALPHABET}"
         )
     return None
 
