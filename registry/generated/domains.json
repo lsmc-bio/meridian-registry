@@ -1,5 +1,5 @@
 {
-  "domain_count": 9,
+  "domain_count": 14,
   "domains": [
     {
       "$schema": "../../schemas/domain.schema.json",
@@ -81,11 +81,121 @@
         "public_label": "LSMC",
         "visibility": "public"
       },
-      "notes": "Reserved for LSMC in the current Meridian source. M is already in production use; LSMC non-production use requires exactly three explicit approval tokens before issuance or prefix-claim validation proceeds.",
+      "notes": "Reserved for LSMC HQ production. Existing production allocations continue. LSMC non-production use of M requires exactly three explicit approval tokens before issuance or prefix-claim validation proceeds.",
       "prefix_authority": "domain_holder",
       "prefix_registry": {
         "mode": "public",
         "url": "https://github.com/lsmc-bio/meridian-registry/tree/main/registry/prefixes/M"
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-11",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "MA",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC user acceptance testing.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "none_declared",
+        "url": null
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-11",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "MD",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC general development.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "none_declared",
+        "url": null
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-11",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "MP",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC production backup.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "none_declared",
+        "url": null
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-11",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "MS",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC staging.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "none_declared",
+        "url": null
+      },
+      "status": "reserved"
+    },
+    {
+      "$schema": "../../schemas/domain.schema.json",
+      "assigned_at": "2026-12-11",
+      "assignment_type": "registry_reserved",
+      "contact": {
+        "mode": "registry_issue",
+        "url": null
+      },
+      "domain": "MT",
+      "holder": {
+        "holder_ref": "org_lsmc",
+        "public_label": "LSMC",
+        "visibility": "public"
+      },
+      "notes": "Reserved for LSMC testing.",
+      "prefix_authority": "domain_holder",
+      "prefix_registry": {
+        "mode": "private",
+        "url": null
       },
       "status": "reserved"
     },
