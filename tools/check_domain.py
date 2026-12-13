@@ -5,7 +5,14 @@ from pathlib import Path
 import sys
 from typing import Any
 
-from registry_common import GENERATED_INDEX, ROOT, read_json, validate_domain_code
+from registry_common import (
+    GENERATED_INDEX,
+    REGISTRY_VERSION,
+    ROOT,
+    domain_record_code,
+    read_json,
+    validate_domain_code,
+)
 
 
 def _load_index(root: Path) -> dict[str, dict[str, Any]]:
@@ -15,11 +22,17 @@ def _load_index(root: Path) -> dict[str, dict[str, Any]]:
     data = read_json(index_path)
     if not isinstance(data, dict) or not isinstance(data.get("domains"), list):
         raise ValueError(f"generated index has invalid shape: {index_path}")
+    if data.get("registry_version") != REGISTRY_VERSION:
+        raise ValueError(f"unsupported domain index version in {index_path}")
     records: dict[str, dict[str, Any]] = {}
-    for item in data["domains"]:
-        if not isinstance(item, dict) or not isinstance(item.get("domain"), str):
-            raise ValueError(f"generated index contains an invalid domain record: {index_path}")
-        records[item["domain"]] = item
+    for row, item in enumerate(data["domains"], start=1):
+        try:
+            site = domain_record_code(item)
+        except ValueError as exc:
+            raise ValueError(f"{index_path} row {row}: {exc}") from exc
+        if site in records:
+            raise ValueError(f"duplicate domain {site!r} in {index_path}")
+        records[site] = item
     return records
 
 

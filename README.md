@@ -27,7 +27,7 @@ Registry data is governance metadata. Software must not infer object type, workf
 
 ## SITE and APP spelling
 
-Registry tools 0.3.0 use the Meridian 2.0.0 Base23 alphabet for **both**
+Registry tools 0.3.1 use the Meridian 2.0.0 Base23 alphabet for **both**
 fields. Each contains one to four uppercase ASCII letters.
 
 ```text
@@ -90,6 +90,12 @@ Exit codes:
 - `0`: valid and available
 - `1`: valid but unavailable
 - `2`: invalid input or registry error
+
+The tool reads the complete SITE index before reporting availability.
+An unsupported index version, unrecognized state, invalid SITE, duplicate
+SITE or repeated JSON field makes the snapshot unusable. Exit code `2`
+leaves availability undetermined. Use a valid, explicitly accepted revision
+before submitting a claim.
 
 ## Current Bootstrap Records
 

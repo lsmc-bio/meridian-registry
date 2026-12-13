@@ -75,7 +75,7 @@ Clients allocate locally after provisioning, without contacting GitHub for
 each EUID. A snapshot reflects its accepted revision; later changes require
 an explicit operator update. This is not an instant revocation mechanism.
 
-At registry release 0.3.0 the hosted export contains the 45 assigned APPs
+At registry release 0.3.1 the hosted export contains the 45 assigned APPs
 under M. The four LSMC holds account for 180 additional APP records outside
 the export. Import other grants only through holder-approved PRs. Existing
 private authority remains in place until explicit adoption.

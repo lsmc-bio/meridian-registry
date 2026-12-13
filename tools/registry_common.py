@@ -21,7 +21,7 @@ SCHEMA_PATH = ROOT / "schemas" / "domain.schema.json"
 
 _LOWERCASE_RE = re.compile(r"[a-z]")
 _ISSUER_RE = re.compile(r"^[a-z0-9]+(?:[._-][a-z0-9]+)*$")
-PREFIX_STATUSES = frozenset({"reserved", "assigned", "retired", "disputed"})
+REGISTRY_STATUSES = frozenset({"reserved", "assigned", "retired", "disputed"})
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d .()/-]{7,}\d)(?!\w)")
 _POSTAL_RE = re.compile(
@@ -37,10 +37,19 @@ def canonical_json(data: Any) -> str:
     return json.dumps(data, indent=2, sort_keys=True) + "\n"
 
 
+def _unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    record: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError(f"duplicate JSON field {key!r}")
+        record[key] = value
+    return record
+
+
 def read_json(path: Path) -> Any:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
+    except ValueError as exc:
         raise ValueError(f"{path}: invalid JSON: {exc}") from exc
 
 
@@ -138,16 +147,28 @@ def build_index_payload(records: list[dict[str, Any]], *, stable: bool) -> dict[
     }
 
 
+def domain_record_code(record: Any) -> str:
+    """Read one unambiguous SITE and state from a source or public index row."""
+    if not isinstance(record, dict):
+        raise ValueError("domain record must be a JSON object")
+    status = record.get("status")
+    if not isinstance(status, str) or status not in REGISTRY_STATUSES:
+        raise ValueError("missing or invalid domain status")
+    domain = record.get("domain")
+    error = validate_domain_code(domain, status=status)
+    if error:
+        raise ValueError(error)
+    return domain
+
+
 def load_records(root: Path = ROOT) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     for path in domain_paths(root):
         data = read_json(path)
-        if not isinstance(data, dict):
-            raise ValueError(f"{path}: domain record must be a JSON object")
-        domain = data.get("domain")
-        error = validate_domain_code(domain, status=data["status"])
-        if error:
-            raise ValueError(f"{path}: {error}")
+        try:
+            domain = domain_record_code(data)
+        except ValueError as exc:
+            raise ValueError(f"{path}: {exc}") from exc
         if path.stem != domain:
             raise ValueError(f"{path}: filename {path.stem!r} must match domain {domain!r}")
         records.append(data)
@@ -171,7 +192,7 @@ def validate_prefix_record(record: Any, domains: dict[str, dict[str, Any]]) -> N
     owner = record["issuer_app_code"]
     if not isinstance(owner, str) or not _ISSUER_RE.fullmatch(owner):
         raise ValueError("issuer_app_code must be an exact lowercase governance token")
-    if not isinstance(record["status"], str) or record["status"] not in PREFIX_STATUSES:
+    if not isinstance(record["status"], str) or record["status"] not in REGISTRY_STATUSES:
         raise ValueError("prefix status must be reserved, assigned, retired, or disputed")
 
 

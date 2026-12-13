@@ -34,7 +34,9 @@
     "domain": {
       "type": "string",
       "description": "SITE uses one through four uppercase Base23 letters. Holds are governed separately.",
-      "pattern": "^[ABCDEFGHJKLMNPQRSTVWXYZ]{1,4}$"
+      "minLength": 1,
+      "maxLength": 4,
+      "not": { "pattern": "[^ABCDEFGHJKLMNPQRSTVWXYZ]" }
     },
     "status": {
       "type": "string",
