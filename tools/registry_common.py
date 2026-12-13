@@ -6,10 +6,11 @@ import re
 from pathlib import Path
 from typing import Any
 
-ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-FORBIDDEN = frozenset("ILOU")
-# Exact registry holds outside the current issuance alphabet.
+ALPHABET = "ABCDEFGHJKLMNPQRSTVWXYZ"
+# Holder policy from PR 8. All four names are ordinary Base23 strings.
+# A future assignment needs an explicit change to the corresponding hold.
 RESERVATION_ONLY_DOMAINS = frozenset({"L", "LS", "LSM", "LSMC"})
+# The public index schema version is independent of the registry Git tag.
 REGISTRY_VERSION = "0.1.1"
 STABLE_GENERATED_AT = "1970-01-01T00:00:00Z"
 
@@ -20,7 +21,7 @@ SCHEMA_PATH = ROOT / "schemas" / "domain.schema.json"
 
 _LOWERCASE_RE = re.compile(r"[a-z]")
 _ISSUER_RE = re.compile(r"^[a-z0-9]+(?:[._-][a-z0-9]+)*$")
-PREFIX_STATUSES = frozenset({"reserved", "assigned", "retired", "disputed"})
+REGISTRY_STATUSES = frozenset({"reserved", "assigned", "retired", "disputed"})
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d .()/-]{7,}\d)(?!\w)")
 _POSTAL_RE = re.compile(
@@ -36,10 +37,19 @@ def canonical_json(data: Any) -> str:
     return json.dumps(data, indent=2, sort_keys=True) + "\n"
 
 
+def _unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    record: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError(f"duplicate JSON field {key!r}")
+        record[key] = value
+    return record
+
+
 def read_json(path: Path) -> Any:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
+    except ValueError as exc:
         raise ValueError(f"{path}: invalid JSON: {exc}") from exc
 
 
@@ -56,37 +66,29 @@ def domain_paths(root: Path = ROOT) -> list[Path]:
 
 def validate_domain_code(code: Any, *, status: str | None = None) -> str | None:
     """Availability lookups omit status. Registry records supply their own status."""
-    if isinstance(code, str) and code in RESERVATION_ONLY_DOMAINS:
-        if status is None or status == "reserved":
-            return None
+    error = validate_issuance_code(code)
+    if error:
+        return error
+    if status not in (None, "reserved") and code in RESERVATION_ONLY_DOMAINS:
         return f"{code} is available for reservation only"
-    return validate_issuance_code(code)
+    return None
 
 
 def validate_issuance_code(code: Any) -> str | None:
+    """Validate the shared Meridian 2.0.0 SITE and APP spelling, without normalization."""
     if not isinstance(code, str):
-        return "domain must be a string"
-    if code != code.strip():
-        return "domain must not have leading or trailing whitespace"
-    if not code:
-        return "domain must be 1-4 characters"
+        return "code must be a string"
+    if not 1 <= len(code) <= 4:
+        return "code must be 1-4 letters"
     if not code.isascii():
-        return "domain must be ASCII"
+        return "code must be ASCII"
     if _LOWERCASE_RE.search(code):
-        return "domain must be uppercase; lowercase is not permitted"
-    if not (1 <= len(code) <= 4):
-        return "domain must be 1-4 characters"
-    invalid = sorted({ch for ch in code if ch not in ALPHABET})
+        return "lowercase is not permitted in a Meridian code"
+    invalid = sorted(set(code).difference(ALPHABET))
     if invalid:
-        forbidden = sorted(set(invalid) & FORBIDDEN)
-        if forbidden:
-            return (
-                "domain contains forbidden Meridian character(s) "
-                f"{', '.join(forbidden)}; forbidden characters are I, L, O, U"
-            )
         return (
-            "domain must use Meridian Crockford Base32 alphabet "
-            f"{ALPHABET}; invalid character(s): {', '.join(invalid)}"
+            f"forbidden Meridian character(s) {invalid!r}. "
+            f"Use only the Base23 letters {ALPHABET}"
         )
     return None
 
@@ -145,16 +147,28 @@ def build_index_payload(records: list[dict[str, Any]], *, stable: bool) -> dict[
     }
 
 
+def domain_record_code(record: Any) -> str:
+    """Read one unambiguous SITE and state from a source or public index row."""
+    if not isinstance(record, dict):
+        raise ValueError("domain record must be a JSON object")
+    status = record.get("status")
+    if not isinstance(status, str) or status not in REGISTRY_STATUSES:
+        raise ValueError("missing or invalid domain status")
+    domain = record.get("domain")
+    error = validate_domain_code(domain, status=status)
+    if error:
+        raise ValueError(error)
+    return domain
+
+
 def load_records(root: Path = ROOT) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     for path in domain_paths(root):
         data = read_json(path)
-        if not isinstance(data, dict):
-            raise ValueError(f"{path}: domain record must be a JSON object")
-        domain = data.get("domain")
-        error = validate_domain_code(domain, status=data["status"])
-        if error:
-            raise ValueError(f"{path}: {error}")
+        try:
+            domain = domain_record_code(data)
+        except ValueError as exc:
+            raise ValueError(f"{path}: {exc}") from exc
         if path.stem != domain:
             raise ValueError(f"{path}: filename {path.stem!r} must match domain {domain!r}")
         records.append(data)
@@ -178,7 +192,7 @@ def validate_prefix_record(record: Any, domains: dict[str, dict[str, Any]]) -> N
     owner = record["issuer_app_code"]
     if not isinstance(owner, str) or not _ISSUER_RE.fullmatch(owner):
         raise ValueError("issuer_app_code must be an exact lowercase governance token")
-    if not isinstance(record["status"], str) or record["status"] not in PREFIX_STATUSES:
+    if not isinstance(record["status"], str) or record["status"] not in REGISTRY_STATUSES:
         raise ValueError("prefix status must be reserved, assigned, retired, or disputed")
 
 

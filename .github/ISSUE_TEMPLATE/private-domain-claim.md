@@ -10,7 +10,7 @@ Do not include private identity details, raw emails, phone numbers, or postal ad
 This issue is discussion only. Submit the pseudonymous record in a PR targeting
 `main`; only an authorized merge grants the assignment.
 
-Requested domain code:
+Requested SITE (1–4 uppercase letters from ABCDEFGHJKLMNPQRSTVWXYZ)
 
 Pseudonymous holder reference, if already coordinated:
 

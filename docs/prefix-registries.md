@@ -6,6 +6,11 @@ There is no allocation service or runtime discovery protocol.
 
 ## Request a prefix
 
+Use 1–4 uppercase letters from `ABCDEFGHJKLMNPQRSTVWXYZ` for each of
+SITE (`domain`) and APP (`prefix`). These rules apply separately to each
+field. The owner token `issuer_app_code` can contain digits and lowercase
+letters because it is governance metadata.
+
 Start a working branch from current `main`. Prepare one record manually or use
 the Python-standard-library helper, substituting the requested values:
 
@@ -21,8 +26,12 @@ anything. Success means only that the local request file was prepared.
 
 Open a **PR targeting `main`** with the source record, regenerated outputs,
 the reason for the request, and the domain holder's approval. Reserved domains
-and prefixes require their existing authority's approval. Activate an existing
-reservation by editing its record in a PR, not by creating a replacement claim.
+and prefixes require their existing authority's approval. An existing
+reservation keeps its original record and history. The four LSMC sites
+`L`, `LS`, `LSM` and `LSMC` have an explicit hold on assignment. A change
+to an affected hold requires review of the source record, the corresponding
+policy in the validator and schema, and the exact APP grant. Keep the other
+holds intact.
 
 An assignment becomes effective when the authorized PR merges into `main`.
 The accepted commit is its revision and provenance. A local checkout, branch,
@@ -36,7 +45,7 @@ One JSON object lives under `registry/prefixes/<DOMAIN>/<PREFIX>.json`:
 | Field | Meaning |
 |---|---|
 | `domain` | Registered domain controlled by the approving holder |
-| `prefix` | One exact 1–4 character Meridian prefix |
+| `prefix` | One exact 1–4 letter Meridian APP |
 | `issuer_app_code` | Existing lowercase owner token for the continuing allocator |
 | `status` | `reserved`, `assigned`, `retired`, or `disputed` |
 
@@ -58,18 +67,18 @@ under assigned/reserved domains are exported. Reserved, retired, and disputed
 prefix records remain in the source ledger but confer no issuance authority.
 
 Pass the export through the client's existing explicit prefix-registry input.
-Keep the existing domain-issuance authorization configuration: the public
-availability index and runtime domain-policy metadata have different shapes
-and are not interchangeable. Domain reservation rules still apply, including
-M's existing LSMC policy.
+Supply the local domain policy independently. The public availability
+index is a list of SITE records. The local policy is a map keyed by SITE.
+Domain reservation rules still apply, including M's existing LSMC policy.
 
 Clients allocate locally after provisioning, without contacting GitHub for
 each EUID. A snapshot reflects its accepted revision; later changes require
 an explicit operator update. This is not an instant revocation mechanism.
 
-The hosted prefix registry starts empty. Import existing grants only through
-holder-approved PRs. Existing private authority remains in place until that
-explicit adoption; missing records do not prove global historical absence.
+At registry release 0.3.1 the hosted export contains the 45 assigned APPs
+under M. The four LSMC holds account for 180 additional APP records outside
+the export. Import other grants only through holder-approved PRs. Existing
+private authority remains in place until explicit adoption.
 
 ## Other holder registries
 

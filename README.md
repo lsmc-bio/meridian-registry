@@ -2,17 +2,17 @@
 
 Public Meridian domain registry and optional domain-holder prefix registry.
 
-Meridian EUIDs have the form `DOMAIN-PREFIX-BODYCHECKSUM`. This repository records
-domain assignments and can host a holder's prefix assignments. The domain holder
-still decides who may use its prefixes.
+[Meridian EUID 2.0.0](https://github.com/lsmc-bio/meridian-euid/blob/2.0.0/SPEC.md#issue)
+calls a domain **SITE** and a prefix **APP**. The JSON fields retain their
+names `domain` and `prefix`. The SITE holder governs APP assignments.
 
 **Request a domain or prefix by opening a pull request targeting `main`.**
 This includes reserved domains and prefixes. A grant takes effect only when
 the responsible authority approves it and the PR merges. An issue, local file,
 branch, release tag, or open PR is not an assignment.
 
-This is JSON in Git plus small Python tools: no server, database, bot, or
-network call for each identifier. See [Contributing](CONTRIBUTING.md) and the
+Clients provision JSON from a selected Git revision and allocate offline.
+See [Contributing](CONTRIBUTING.md) and the
 [prefix guide](docs/prefix-registries.md).
 
 ```mermaid
@@ -25,22 +25,45 @@ flowchart LR
 
 Registry data is governance metadata. Software must not infer object type, workflow behavior, clinical meaning, business logic, or regulatory status from domain or prefix strings.
 
-## Domain Codes
+## SITE and APP spelling
 
-The Meridian issuance alphabet applies to ordinary domain codes and all prefixes.
+Registry tools 0.3.1 use the Meridian 2.0.0 Base23 alphabet for **both**
+fields. Each contains one to four uppercase ASCII letters.
 
-- Length: 1-4 characters
-- Alphabet: `0123456789ABCDEFGHJKMNPQRSTVWXYZ`
-- Forbidden characters: `I`, `L`, `O`, `U`
-- Lowercase, whitespace, non-ASCII input, trimming, and character substitution are rejected
+```text
+ABCDEFGHJKLMNPQRSTVWXYZ
+```
 
-The registry also accepts four exact domain names for reservation only.
-LSMC holds `L`, `LS`, `LSM` and `LSMC`. Each holds the same 45 prefix
-codes and owners recorded under `M`. All 180 new prefix records have status
-`reserved` and stay out of the assigned-prefix export. These holds do not
-change the issuance alphabet or reserve any other name beginning with `L`.
+`L` is valid anywhere in either field. Digits, I, O, U, whitespace and
+lowercase fail without substitution. Holder references and issuer tokens
+have their own syntax.
 
-## Files
+The [LSMC reservation](https://github.com/lsmc-bio/meridian-registry/pull/8)
+covers four exact sites, `L`, `LS`, `LSM` and `LSMC`. It has no wildcard
+effect. Each holds the same 45 APP codes and owners as `M`. All 180
+pairs remain reserved and excluded from the assignment export. The 45
+existing `M` assignments remain in force. Changing one hold requires a
+holder-approved allocation change for that exact scope.
+
+## Choose a snapshot
+
+Select both generated files from one explicitly accepted Git revision.
+The tag identifies the tool release. Each JSON version identifies its
+own structure. The EUID specification governs the letters.
+
+| Input | Version | Use |
+| --- | --- | --- |
+| [SITE index](registry/generated/domains.json) | `registry_version` = `0.1.1` | Look up all published SITE states, including reserved, retired and disputed sites. |
+| [APP export](registry/generated/prefix_ownership.json) | `version` = `"1"` | Find the named owner of each assigned pair under an eligible SITE. |
+| Holder policy | Selected by the operator | Authorize the exact allocator, SITE and environment. Supply this locally. |
+
+The [source records](registry/prefixes) retain every hosted APP state.
+An APP missing from the export may be held, retired, disputed or privately
+managed. Never treat absence as availability. Incompatible codes fail the
+build instead of disappearing from the index. Keep historical keys and
+older snapshots with their original contract.
+
+## Build the public files
 
 Source records live in `registry/domains/<DOMAIN>.json`.
 
@@ -68,6 +91,12 @@ Exit codes:
 - `1`: valid but unavailable
 - `2`: invalid input or registry error
 
+The tool reads the complete SITE index before reporting availability.
+An unsupported index version, unrecognized state, invalid SITE, duplicate
+SITE or repeated JSON field makes the snapshot unusable. Exit code `2`
+leaves availability undetermined. Use a valid, explicitly accepted revision
+before submitting a claim.
+
 ## Current Bootstrap Records
 
 | Domain | Status | Holder or purpose |
@@ -91,7 +120,8 @@ Exit codes:
 | `Y` | reserved | Testing/examples |
 | `Z` | reserved | Testing/examples/development/documentation fixtures |
 
-The inspected Meridian source reserves `F` for Inflection and listed `N` for LSMC. The registry record for `N` follows the explicit 2026-06-04 user correction that `N` is for Inflection.
+The [registry history](docs/implementation-notes.md) records the original
+bootstrap decisions. The public source records govern current allocations.
 
 ## Claim A Public Domain
 
@@ -115,9 +145,8 @@ may use this repository's four-field prefix records or explicitly declare its
 own public/private registry. Hosted assignments require holder approval in a
 PR to `main`; hosting files does not transfer the holder's authority.
 
-The prefix directory starts without imported client claims. Existing private
-assignments are not changed or automatically copied here. An absent record
-does not establish absence of a prior grant outside this registry.
+Only holder-approved claims appear here. Existing private assignments stay
+with their holders unless explicitly published.
 
 See `docs/prefix-registries.md`.
 
