@@ -4,6 +4,19 @@ The domain holder grants prefixes. This repository provides an optional,
 Git-backed record of those grants for any Meridian client, including TapDB.
 There is no allocation service or runtime discovery protocol.
 
+## Restoring existing objects
+
+| Operation | What the destination needs |
+| --- | --- |
+| Read or preserve an existing object in an isolated copy | The original identity, owner and source evidence. Keep allocation disabled. |
+| Relocate the continuing writer across databases or regions | A fenced source, retained allocation history and authority for the same SITE and APPs. |
+| Create a second, independent writer | Its own approved assignment for new objects. Preserve copied identifiers unchanged. |
+
+The [recovery policy](../GOVERNANCE.md#restoration-and-migration) applies to
+private and public holders alike. For example, reading an existing LSMC M
+object in a test copy makes no claim on M. Validating an M prefix claim or
+issuing under M in nonproduction still requires three distinct approval tokens.
+
 ## Request a prefix
 
 Use 1–4 uppercase letters from `ABCDEFGHJKLMNPQRSTVWXYZ` for each of

@@ -55,8 +55,24 @@ installations or automatically import claims.
 
 The owner token identifies one continuing allocator, not merely a software
 product. Independent writable databases need distinct domain/prefix assignments.
-Processes sharing one native allocator may share its assignment. Supported
-recovery preserves allocation history through the existing native controls.
+Processes sharing one native allocator may share its assignment.
+
+### Restoration and migration
+
+A backup, replica or relocation preserves the identity of the same objects.
+Reading or copying those records makes no SITE or APP claim. Keep the exact
+identifiers, declared versions, original owner, lineage and allocation history.
+A historical copy may be inspected without presenting an active issuance
+policy. It must prevent application writes and allocation, including through
+legacy writers. A storage location or a copy of a registry confers no grant.
+
+A replacement writer retains the same continuing allocator only after the
+prior writer has been fenced, all issued and reserved numbers have been
+accounted for, and the destination satisfies the current holder policy.
+A copy made while the source remains writable cannot establish that handoff.
+Independent writers require separate assignments. Existing prefix-claim and
+nonproduction approval rules apply whenever claims are validated or new
+identifiers are issued.
 
 Provision from an explicit accepted revision. Issuance stays local and may
 continue offline; a registry edit is not an instant remote revocation.

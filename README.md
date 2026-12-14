@@ -27,7 +27,7 @@ Registry data is governance metadata. Software must not infer object type, workf
 
 ## SITE and APP spelling
 
-Registry tools 0.3.1 use the Meridian 2.0.0 Base23 alphabet for **both**
+Registry tools 0.3.2 use the Meridian 2.0.0 Base23 alphabet for **both**
 fields. Each contains one to four uppercase ASCII letters.
 
 ```text
