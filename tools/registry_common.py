@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 import json
+import os
 import re
+import secrets
+import stat
 from pathlib import Path
 from typing import Any
 
@@ -53,8 +56,89 @@ def read_json(path: Path) -> Any:
         raise ValueError(f"{path}: invalid JSON: {exc}") from exc
 
 
-def write_json(path: Path, data: Any) -> None:
-    path.write_text(canonical_json(data), encoding="utf-8")
+def _directory_open_flags() -> int:
+    try:
+        return os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    except AttributeError as exc:
+        raise OSError("secure generated output writes are unsupported") from exc
+
+
+def _open_descendant_directory(root: Path, parts: tuple[str, ...]) -> int:
+    directory_fd = os.open(root, _directory_open_flags())
+    try:
+        for part in parts:
+            child_fd = os.open(part, _directory_open_flags(), dir_fd=directory_fd)
+            os.close(directory_fd)
+            directory_fd = child_fd
+        return directory_fd
+    except Exception:
+        os.close(directory_fd)
+        raise
+
+
+def _create_temporary_file(directory_fd: int, destination: str) -> tuple[int, str]:
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
+    for _ in range(100):
+        temporary = f".{destination}.{secrets.token_hex(16)}.tmp"
+        try:
+            file_fd = os.open(temporary, flags, 0o666, dir_fd=directory_fd)
+        except FileExistsError:
+            continue
+        if not stat.S_ISREG(os.fstat(file_fd).st_mode):
+            os.close(file_fd)
+            os.unlink(temporary, dir_fd=directory_fd)
+            raise OSError("generated output temporary file is not regular")
+        return file_fd, temporary
+    raise FileExistsError("could not create a unique generated output temporary file")
+
+
+def write_json(root: Path, relative_path: Path, data: Any) -> None:
+    """Atomically write JSON below root without following supplied links."""
+    if relative_path.is_absolute() or ".." in relative_path.parts:
+        raise ValueError("generated output path must be a descendant of the registry root")
+    parts = relative_path.parts
+    if not parts or parts[-1] in {"", ".", ".."}:
+        raise ValueError("generated output path must name a file")
+
+    directory_fd = _open_descendant_directory(root, parts[:-1])
+    temporary: str | None = None
+    temporary_fd = -1
+    try:
+        destination = parts[-1]
+        try:
+            destination_stat = os.stat(
+                destination, dir_fd=directory_fd, follow_symlinks=False
+            )
+        except FileNotFoundError:
+            destination_stat = None
+        if destination_stat is not None and not stat.S_ISREG(destination_stat.st_mode):
+            raise ValueError(f"refusing to replace non-regular output: {root / relative_path}")
+
+        temporary_fd, temporary = _create_temporary_file(directory_fd, destination)
+        if destination_stat is not None:
+            os.fchmod(temporary_fd, stat.S_IMODE(destination_stat.st_mode))
+        temporary_file = os.fdopen(temporary_fd, "w", encoding="utf-8")
+        temporary_fd = -1
+        with temporary_file:
+            temporary_file.write(canonical_json(data))
+            temporary_file.flush()
+            os.fsync(temporary_file.fileno())
+        os.replace(
+            temporary,
+            destination,
+            src_dir_fd=directory_fd,
+            dst_dir_fd=directory_fd,
+        )
+        temporary = None
+    finally:
+        if temporary_fd >= 0:
+            os.close(temporary_fd)
+        if temporary is not None:
+            try:
+                os.unlink(temporary, dir_fd=directory_fd)
+            except FileNotFoundError:
+                pass
+        os.close(directory_fd)
 
 
 def domain_paths(root: Path = ROOT) -> list[Path]:
