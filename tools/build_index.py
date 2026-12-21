@@ -11,12 +11,13 @@ from registry_common import (
 
 
 def build_index(root: Path = ROOT, *, stable: bool = False) -> dict[str, object]:
+    root = root.resolve()
     records = load_records(root)
     payload = build_index_payload(records, stable=stable)
     prefixes = load_prefix_records(root, records)
     ownership = build_prefix_ownership_payload(prefixes, records)
-    write_json(root / "registry" / "generated" / "domains.json", payload)
-    write_json(root / "registry" / "generated" / "prefix_ownership.json", ownership)
+    write_json(root, Path("registry/generated/domains.json"), payload)
+    write_json(root, Path("registry/generated/prefix_ownership.json"), ownership)
     return payload
 
 

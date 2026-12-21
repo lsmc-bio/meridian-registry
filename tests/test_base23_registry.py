@@ -39,6 +39,12 @@ def _app(site: str, prefix: str, status: str = "assigned") -> dict:
     return dict(domain=site, prefix=prefix, status=status, issuer_app_code="qeo2")
 
 
+def _buildable_registry(root: Path) -> None:
+    _document(root / "registry/domains/Q.json", _site("Q"))
+    (root / "registry/prefixes").mkdir(parents=True)
+    (root / "registry/generated").mkdir()
+
+
 @pytest.fixture(scope="module")
 def site_schema():
     return Draft202012Validator(load_schema(ROOT))
@@ -120,6 +126,34 @@ def test_prefix_request_and_build_keep_l_valid_without_a_wildcard(tmp_path):
     assert check_domain(["LQ", "--root", str(tmp_path)]) == 1
     grants = json.loads((tmp_path / "registry/generated/prefix_ownership.json").read_text())
     assert grants == {"version": "1", "ownership": {}}
+
+
+@pytest.mark.parametrize("filename", ["domains.json", "prefix_ownership.json"])
+def test_build_rejects_generated_output_symlinks(tmp_path, filename):
+    root = tmp_path / "checkout"
+    _buildable_registry(root)
+    external = tmp_path / "external.json"
+    external.write_text("unchanged", encoding="utf-8")
+    (root / "registry/generated" / filename).symlink_to(external)
+
+    with pytest.raises(ValueError, match="non-regular output"):
+        build_index(root, stable=True)
+
+    assert external.read_text(encoding="utf-8") == "unchanged"
+
+
+def test_build_rejects_linked_generated_directory(tmp_path):
+    root = tmp_path / "checkout"
+    _document(root / "registry/domains/Q.json", _site("Q"))
+    (root / "registry/prefixes").mkdir(parents=True)
+    external = tmp_path / "external-generated"
+    external.mkdir()
+    (root / "registry/generated").symlink_to(external, target_is_directory=True)
+
+    with pytest.raises(OSError):
+        build_index(root, stable=True)
+
+    assert list(external.iterdir()) == []
 
 
 @pytest.mark.parametrize(
