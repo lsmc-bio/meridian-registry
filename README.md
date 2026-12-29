@@ -2,7 +2,7 @@
 
 Public Meridian domain registry and optional domain-holder prefix registry.
 
-[Meridian EUID 2.0.0](https://github.com/lsmc-bio/meridian-euid/blob/2.0.0/SPEC.md#issue)
+[Meridian EUID 2.0.0](https://github.com/lsmc-bio/meridian-euid-public/blob/main/SPEC.md#issue)
 calls a domain **SITE** and a prefix **APP**. The JSON fields retain their
 names `domain` and `prefix`. The SITE holder governs APP assignments.
 
@@ -12,6 +12,8 @@ the responsible authority approves it and the PR merges. An issue, local file,
 branch, release tag, or open PR is not an assignment.
 
 Clients provision JSON from a selected Git revision and allocate offline.
+See [How to read a Meridian registry snapshot](docs/dayhoff-guide.md) for
+the difference between a listed SITE, an assigned APP and a local grant.
 See [Contributing](CONTRIBUTING.md) and the
 [prefix guide](docs/prefix-registries.md).
 
@@ -27,7 +29,7 @@ Registry data is governance metadata. Software must not infer object type, workf
 
 ## SITE and APP spelling
 
-Registry tools 0.3.1 use the Meridian 2.0.0 Base23 alphabet for **both**
+The registry tools use the Meridian 2.0.0 Base23 alphabet for **both**
 fields. Each contains one to four uppercase ASCII letters.
 
 ```text
